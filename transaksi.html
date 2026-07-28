@@ -1,0 +1,459 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brownies Amanda - Premium Brownies Kukus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header-wrapper">
+        
+        <header class="header-top">
+            <div class="brand-logo">
+                <h1>BROWNIES AMANDA</h1>
+                <p>Premium Brownies Kukus</p>
+            </div>
+        </header>
+
+        <nav class="header-menu">
+            <div class="navbar-container">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Katalog Produk</a></li>
+                    <li><a href="transaksi.html">Transaksi</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="kontak.html">Kontak Kami</a></li>
+                </ul>
+                <a href="transaksi.html" class="btn-header">Pesan Sekarang</a>
+            </div>
+        </nav>
+        
+    </div>
+
+    <div class="top-bar">
+        <marquee direction="left" scrollamount="5">
+            ✨ Selamat Datang di Toko Brownies AMANDA! ✨ Nikmati Promo Spesial Diskon 20% untuk Semua Varian Brownies! ✨ Premium Quality✨
+        </marquee>
+    </div>
+
+    <div class="single-page-container">
+        <div class="section-header">
+            <h2 class="section-title">Formulir Pemesanan</h2>
+            <div class="title-line"></div>
+        </div>
+
+        <div class="transaction-grid">
+            <div class="form-card">
+                <h3 class="form-title">Data Pengiriman</h3>
+                <form name="form1" action="#" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" name="txtNama" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nomor WhatsApp / HP</label>
+                        <input type="tel" class="form-control" name="txtHp" placeholder="Contoh: 081234567890" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Pilih Varian Brownies</label>
+                        <select class="form-control" name="txtVarian" id="produkSelect" onchange="updateRingkasan()" required>
+                            <option value="">Pilih Brownies</option>
+                            <option value="original" selected>Original Brownies - Rp 48.000</option>
+                            <option value="cheese">Cheese Cream Brownies - Rp 79.000</option>
+                            <option value="sarikaya">Sarikaya Pandan Brownies - Rp 53.000</option>
+                            <option value="greentea">Green Tea Mint Brownies - Rp 53.000</option>
+                            <option value="blueberry">Blueberry Brownies - Rp 58.000</option>
+                            <option value="chocomarble">Choco Marble - Rp 55.000</option>
+                            <option value="tiramisu">Tiramisu Marble - Rp 55.000</option>
+                            <option value="pinkmarble">Pink Marble - Rp 55.000</option>
+                            <option value="vanilla">Vanilla Marble - Rp 55.000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Pesanan (Box)</label>
+                        <input type="number" class="form-control" name="txtJumlah" id="jumlahInput" min="1" value="1" oninput="updateRingkasan()" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Topping Tambahan (Opsional)</label>
+                        <div class="topping-options">
+                            <label class="topping-item">
+                                <input type="checkbox" name="topKeju" onchange="updateRingkasan()"> Keju (+Rp 5.000)
+                            </label>
+                            <label class="topping-item">
+                                <input type="checkbox" name="topAlmond" onchange="updateRingkasan()"> Kacang Almond (+Rp 6.000)
+                            </label>
+                            <label class="topping-item">
+                                <input type="checkbox" name="topCoklat" onchange="updateRingkasan()"> Cokelat (+Rp 7.000)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Alamat Lengkap Pengiriman</label>
+                        <textarea class="form-control" name="txtAlamat" placeholder="Tuliskan jalan, nomor rumah, kecamatan, dan kota..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Metode Pembayaran</label>
+                        <select class="form-control" name="txtMetode" required>
+                            <option value="transfer">Transfer Bank (BCA / Mandiri / BNI)</option>
+                            <option value="qris">QRIS / E-Wallet (Gopay, OVO, ShopeePay)</option>
+                            <option value="cod">Bayar di Tempat (COD)</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-direction: column;">
+                        <button type="button" class="btn-submit" onclick="simpanPesanan()">Simpan Pesanan</button>
+                        <button type="button" class="btn-submit-outline" onclick="tampilkanPesanan()">Tampilkan Riwayat Pesanan</button>
+                        <button type="button" id="btnStruk" class="btn-submit" style="display: none; background-color: #27ae60; border-color: #27ae60;" onclick="bukaInvoice()">Lihat & Cetak Struk</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="summary-card">
+                <h3 class="form-title">Ringkasan Pesanan</h3>
+
+                <div class="summary-item">
+                    <span>Produk Dipilih:</span>
+                    <strong class="text-dark-strong" id="ringkasanProduk">Original Brownies</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Harga Satuan:</span>
+                    <span id="ringkasanHarga">Rp 48.000</span>
+                </div>
+                <div class="summary-item">
+                    <span>Topping:</span>
+                    <span id="ringkasanTopping">Tanpa Topping</span>
+                </div>
+                <div class="summary-item">
+                    <span>Biaya Topping:</span>
+                    <span id="ringkasanBiayaTopping">Rp 0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Jumlah:</span>
+                    <span id="ringkasanJumlah">1 Box</span>
+                </div>
+                <div class="summary-item">
+                    <span>Ongkos Kirim:</span>
+                    <span id="ringkasanOngkir">Rp 10.000</span>
+                </div>
+
+                <div class="summary-item total">
+                    <span>Total Bayar:</span>
+                    <span id="ringkasanTotal">Rp 58.000</span>
+                </div>
+
+                <div class="info-note">
+                    <p class="info-note-text center">
+                        Klik "Simpan Pesanan" untuk cetak struk & cek total akhirnya di Riwayat Pesanan!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="riwayat-card">
+            <h3 class="form-title">Riwayat Pesanan</h3>
+            <table class="riwayat-table" id="tabelRiwayat" border="1">
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>No HP</th>
+                    <th>Varian</th>
+                    <th>Topping</th>
+                    <th>Jumlah</th>
+                    <th>Alamat</th>
+                    <th>Pembayaran</th>
+                    <th>Diskon</th>
+                    <th>Total Bayar</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>BROWNIES AMANDA</h2>
+                <p>Kehangatan cokelat asli yang selalu menemani momen manis Anda.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Katalog</a></li>
+                    <li><a href="transaksi.html">Transaksi</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="kontak.html">Kontak Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak & Bantuan</h4>
+                <ul>
+                    <li><a href="#">WhatsApp: +62 812-3456-7890</a></li>
+                    <li><a href="#">Instagram: @browniesamanda</a></li>
+                    <li><a href="#">Email: info@browniesamanda.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">Brownies Amanda. All rights reserved.</p>
+    </footer>
+
+    <script>
+        var namaArr = [];
+        var hpArr = [];
+        var varianArr = [];
+        var toppingArr = [];
+        var jumlahArr = [];
+        var alamatArr = [];
+        var metodeArr = [];
+        var diskonArr = [];
+        var totalArr = [];
+        var i = 0;
+
+        function focusTxt() {
+            document.form1.txtNama.focus();
+        }
+
+        function ambilHarga(varian) {
+            var harga = 0;
+            if (varian == "original") {
+                harga = 48000;
+            } else if (varian == "cheese") {
+                harga = 79000;
+            } else if (varian == "sarikaya") {
+                harga = 53000;
+            } else if (varian == "greentea") {
+                harga = 53000;
+            } else if (varian == "blueberry") {
+                harga = 58000;
+            } else if (varian == "chocomarble") {
+                harga = 55000;
+            } else if (varian == "tiramisu") {
+                harga = 55000;
+            } else if (varian == "pinkmarble") {
+                harga = 55000;
+            } else if (varian == "vanilla") {
+                harga = 55000;
+            }
+            return harga;
+        }
+
+        function ambilNamaProduk(varian) {
+            var nama = "-";
+            if (varian == "original") {
+                nama = "Original Brownies";
+            } else if (varian == "cheese") {
+                nama = "Cheese Cream Brownies";
+            } else if (varian == "sarikaya") {
+                nama = "Sarikaya Pandan Brownies";
+            } else if (varian == "greentea") {
+                nama = "Green Tea Mint Brownies";
+            } else if (varian == "blueberry") {
+                nama = "Blueberry Brownies";
+            } else if (varian == "chocomarble") {
+                nama = "Choco Marble";
+            } else if (varian == "tiramisu") {
+                nama = "Tiramisu Marble";
+            } else if (varian == "pinkmarble") {
+                nama = "Pink Marble";
+            } else if (varian == "vanilla") {
+                nama = "Vanilla Marble";
+            }
+            return nama;
+        }
+
+        function ambilBiayaTopping() {
+            var biaya = 0;
+            if (document.form1.topKeju.checked) {
+                biaya += 5000;
+            }
+            if (document.form1.topAlmond.checked) {
+                biaya += 6000;
+            }
+            if (document.form1.topCoklat.checked) {
+                biaya += 7000;
+            }
+            return biaya;
+        }
+
+        function ambilNamaTopping() {
+            var teks = "";
+            if (document.form1.topKeju.checked) {
+                teks += "Keju, ";
+            }
+            if (document.form1.topAlmond.checked) {
+                teks += "Kacang Almond, ";
+            }
+            if (document.form1.topCoklat.checked) {
+                teks += "Coklat, ";
+            }
+            if (teks == "") {
+                teks = "Tanpa Topping";
+            } else {
+                teks = teks.substring(0, teks.length - 2);
+            }
+            return teks;
+        }
+
+        function formatRupiah(angka) {
+            var angkaStr = angka.toString();
+            var hasil = "";
+            var hitung = 0;
+
+            for (var k = angkaStr.length - 1; k >= 0; k--) {
+                hasil = angkaStr[k] + hasil;
+                hitung++;
+                if (hitung % 3 == 0 && k != 0) {
+                    hasil = "." + hasil;
+                }
+            }
+
+            return "Rp " + hasil;
+        }
+
+        function updateRingkasan() {
+            var varian = document.form1.txtVarian.value;
+            var jumlah = parseInt(document.form1.txtJumlah.value);
+            if (isNaN(jumlah) || jumlah < 1) {
+                jumlah = 1;
+            }
+
+            var hargaSatuan = ambilHarga(varian);
+            var namaProduk = ambilNamaProduk(varian);
+
+            var biayaToppingPerBox = ambilBiayaTopping();
+            var namaTopping = ambilNamaTopping();
+            var totalTopping = biayaToppingPerBox * jumlah;
+
+            var subtotal = hargaSatuan * jumlah;
+
+            var ongkir = 10000;
+            if (jumlah >= 5) {
+                ongkir = 0;
+            }
+
+            var total = subtotal + totalTopping + ongkir;
+
+            var ongkirText = "";
+            if (ongkir == 0) {
+                ongkirText = "GRATIS";
+            } else {
+                ongkirText = formatRupiah(ongkir);
+            }
+
+            document.getElementById("ringkasanProduk").innerHTML = namaProduk;
+            document.getElementById("ringkasanHarga").innerHTML = formatRupiah(hargaSatuan);
+            document.getElementById("ringkasanTopping").innerHTML = namaTopping;
+            document.getElementById("ringkasanBiayaTopping").innerHTML = formatRupiah(totalTopping);
+            document.getElementById("ringkasanJumlah").innerHTML = jumlah + " Box";
+            document.getElementById("ringkasanOngkir").innerHTML = ongkirText;
+            document.getElementById("ringkasanTotal").innerHTML = formatRupiah(total);
+        }
+
+        function simpanPesanan() {
+            var varian = document.form1.txtVarian.value;
+
+            if (document.form1.txtNama.value == "" || varian == "") {
+                alert("Nama dan varian brownies wajib diisi dulu!");
+                return;
+            }
+
+            var jumlah = parseInt(document.form1.txtJumlah.value);
+            if (isNaN(jumlah) || jumlah < 1) {
+                jumlah = 1;
+            }
+
+            var hargaSatuan = ambilHarga(varian);
+            var biayaToppingPerBox = ambilBiayaTopping();
+            var namaTopping = ambilNamaTopping();
+            var totalTopping = biayaToppingPerBox * jumlah;
+
+            var subtotal = hargaSatuan * jumlah;
+
+            var diskon = subtotal * 0.2;
+
+            var ongkir = 10000;
+            if (jumlah >= 5) {
+                ongkir = 0;
+            }
+
+            var totalBayar = subtotal + totalTopping - diskon + ongkir;
+
+            var metodeSelect = document.form1.txtMetode;
+            var metodeTeks = metodeSelect.options[metodeSelect.selectedIndex].text;
+
+            var dataInvoice = {
+                tanggal: new Date().toLocaleDateString('id-ID'),
+                nama: document.form1.txtNama.value,
+                hp: document.form1.txtHp.value,
+                alamat: document.form1.txtAlamat.value,
+                metode: metodeTeks,
+                varian: ambilNamaProduk(varian),
+                jumlah: jumlah,
+                subtotal: subtotal,
+                topping: namaTopping,
+                biayaTopping: totalTopping,
+                ongkir: ongkir,
+                diskon: diskon,
+                totalBayar: totalBayar
+            };
+            
+            localStorage.setItem('dataStrukAmanda', JSON.stringify(dataInvoice));
+            
+            document.getElementById("btnStruk").style.display = "block";
+
+            namaArr[i] = document.form1.txtNama.value;
+            hpArr[i] = document.form1.txtHp.value;
+            varianArr[i] = ambilNamaProduk(varian);
+            toppingArr[i] = namaTopping;
+            jumlahArr[i] = jumlah;
+            alamatArr[i] = document.form1.txtAlamat.value;
+            metodeArr[i] = metodeTeks;
+            diskonArr[i] = diskon;
+            totalArr[i] = totalBayar;
+            i++;
+
+            document.form1.txtNama.value = "";
+            document.form1.txtHp.value = "";
+            document.form1.txtAlamat.value = "";
+            document.form1.topKeju.checked = false;
+            document.form1.topAlmond.checked = false;
+            document.form1.topCoklat.checked = false;
+
+            alert("Pesanan berhasil disimpan! Silakan klik 'Lihat & Cetak Struk' di bawah formulir.");
+            document.form1.txtNama.focus();
+            updateRingkasan();
+        }
+
+        function tampilkanPesanan() {
+            var isi = "<tr><th>No</th><th>Nama</th><th>No HP</th><th>Varian</th><th>Topping</th><th>Jumlah</th><th>Alamat</th><th>Pembayaran</th><th>Diskon</th><th>Total Bayar</th></tr>";
+            var total = namaArr.length;
+
+            for (var j = 0; j < total; j++) {
+                isi += "<tr>";
+                isi += "<td>" + (j + 1) + "</td>";
+                isi += "<td>" + namaArr[j] + "</td>";
+                isi += "<td>" + hpArr[j] + "</td>";
+                isi += "<td>" + varianArr[j] + "</td>";
+                isi += "<td>" + toppingArr[j] + "</td>";
+                isi += "<td>" + jumlahArr[j] + " Box</td>";
+                isi += "<td>" + alamatArr[j] + "</td>";
+                isi += "<td>" + metodeArr[j] + "</td>";
+                isi += "<td>- " + formatRupiah(diskonArr[j]) + "</td>";
+                isi += "<td>" + formatRupiah(totalArr[j]) + "</td>";
+                isi += "</tr>";
+            }
+
+            document.getElementById("tabelRiwayat").innerHTML = isi;
+        }
+
+        function bukaInvoice() {
+            window.open('invoice.html', '_blank');
+        }
+    </script>
+</body>
+</html>

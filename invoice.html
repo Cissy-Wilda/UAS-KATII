@@ -1,0 +1,192 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Pembayaran - Toko Brownies Amanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f1ea;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .invoice-box {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #eee;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            border-radius: 10px;
+        }
+        .invoice-header {
+            text-align: center;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .invoice-header h1 {
+            margin: 0;
+            color: #4a2c11;
+            font-size: 24px;
+        }
+        .invoice-header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #777;
+        }
+        .info-table, .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .info-table td {
+            padding: 5px 0;
+            font-size: 14px;
+        }
+        .item-table th {
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            padding: 10px 5px;
+        }
+        .item-table td {
+            padding: 10px 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .text-right {
+            text-align: right !important;
+        }
+        .total-row td {
+            font-weight: bold;
+            font-size: 18px;
+            color: #d35400;
+            border-top: 2px solid #ddd;
+            padding-top: 15px;
+        }
+        .btn-print {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #4a2c11;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-print:hover {
+            background-color: #3a220d;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .invoice-box { box-shadow: none; border: none; }
+            .btn-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-box">
+        <div class="invoice-header">
+            <h1>BROWNIES AMANDA</h1>
+            <p>Premium Brownies Kukus</p>
+            <p>No. Invoice: <strong id="invNo"></strong></p>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td><strong>Tanggal:</strong> <span id="invTanggal"></span></td>
+                <td class="text-right"><strong>Metode:</strong> <span id="invMetode"></span></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <strong>Penerima:</strong> <span id="invNama"></span> (<span id="invHp"></span>)<br>
+                    <strong>Alamat:</strong> <span id="invAlamat"></span>
+                </td>
+            </tr>
+        </table>
+
+        <table class="item-table">
+            <thead>
+                <tr>
+                    <th>Deskripsi Pesanan</th>
+                    <th class="text-right">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <strong id="invVarian"></strong><br>
+                        <small>Jumlah: <span id="invJumlah"></span> Box</small>
+                    </td>
+                    <td class="text-right" id="invSubtotal"></td>
+                </tr>
+                <tr>
+                    <td>
+                        Tambahan Topping:<br>
+                        <small id="invTopping"></small>
+                    </td>
+                    <td class="text-right" id="invBiayaTopping"></td>
+                </tr>
+                <tr>
+                    <td>Ongkos Kirim</td>
+                    <td class="text-right" id="invOngkir"></td>
+                </tr>
+                <tr>
+                    <td>Diskon (20%)</td>
+                    <td class="text-right" style="color: red;">- <span id="invDiskon"></span></td>
+                </tr>
+                <tr class="total-row">
+                    <td>TOTAL BAYAR</td>
+                    <td class="text-right" id="invTotal"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="text-align: center; font-size: 12px; color: #777; margin-top: 30px;">
+            Terima kasih telah berbelanja di Toko Brownies Amanda!<br>
+            Harap simpan struk ini sebagai bukti pembayaran yang sah.
+        </p>
+
+        <button class="btn-print" onclick="window.print()">Cetak Struk</button>
+    </div>
+
+    <script>
+        var dataString = localStorage.getItem('dataStrukAmanda');
+        
+        if (!dataString) {
+            alert("Tidak ada data pesanan! Silakan lakukan pesanan terlebih dahulu.");
+            window.location.href = 'transaksi.html';
+        } else {
+            var data = JSON.parse(dataString);
+
+            function formatRp(angka) {
+                return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            }
+
+            document.getElementById('invNo').innerText = "INV/BM/" + Math.floor(100000 + Math.random() * 900000);
+            
+            document.getElementById('invTanggal').innerText = data.tanggal;
+            document.getElementById('invNama').innerText = data.nama;
+            document.getElementById('invHp').innerText = data.hp;
+            document.getElementById('invAlamat').innerText = data.alamat;
+            document.getElementById('invMetode').innerText = data.metode;
+
+            document.getElementById('invVarian').innerText = data.varian;
+            document.getElementById('invJumlah').innerText = data.jumlah;
+            document.getElementById('invSubtotal').innerText = formatRp(data.subtotal);
+            
+            document.getElementById('invTopping').innerText = data.topping;
+            document.getElementById('invBiayaTopping').innerText = formatRp(data.biayaTopping);
+            
+            document.getElementById('invOngkir').innerText = formatRp(data.ongkir);
+            document.getElementById('invDiskon').innerText = formatRp(data.diskon);
+            document.getElementById('invTotal').innerText = formatRp(data.totalBayar);
+        }
+    </script>
+
+</body>
+</html>

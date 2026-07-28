@@ -1,0 +1,140 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brownies Amanda - Premium Brownies Kukus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header-wrapper">
+        
+        <header class="header-top">
+            <div class="brand-logo">
+                <h1>BROWNIES AMANDA</h1>
+                <p>Premium Brownies Kukus</p>
+            </div>
+        </header>
+
+        <nav class="header-menu">
+            <div class="navbar-container">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Katalog Produk</a></li>
+                    <li><a href="transaksi.html">Transaksi</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="kontak.html">Kontak Kami</a></li>
+                </ul>
+                <a href="transaksi.html" class="btn-header">Pesan Sekarang</a>
+            </div>
+        </nav>
+        
+    </div>
+
+    <div class="top-bar">
+        <marquee direction="left" scrollamount="5">
+            ✨ Selamat Datang di Toko Brownies AMANDA! ✨ Nikmati Promo Spesial Diskon 20% untuk Semua Varian Brownies! ✨ Premium Quality✨
+        </marquee>
+    </div>
+
+    <main class="detail-main-layout">
+        <section class="detail-card-layout">
+            
+            <div class="detail-img-box">
+                <span class="detail-badge">⭐ Best Seller</span>
+                <div class="detail-img-frame">
+                    <img src="gambar 3.png" alt="Sarikaya Pandan Brownie" class="detail-img">
+                </div>
+            </div>
+
+            <div class="detail-info-box">
+                <span class="detail-category">Brownies Kukus</span>
+                <h2 class="detail-title">Sarikaya Pandan Brownies</h2>
+
+                <div class="detail-price-box">
+                    <span class="detail-price">Rp 53.000</span>
+                </div>
+
+                <p class="detail-desc">
+                    Brownies dengan sentuhan sarikaya pandan yang harum dan lembut. Menghadirkan perpaduan rasa tradisional dalam sajian yang elegan.
+                </p>
+
+                <div class="detail-specs" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                    <div class="spec-card">
+                        <span>📏</span>
+                        <div>
+                            <small>Ukuran Loyang</small>
+                            <strong>20 × 10 cm</strong>
+                        </div>
+                    </div>
+                    <div class="spec-card">
+                        <span>⏳</span>
+                        <div>
+                            <small>Ketahanan</small>
+                            <strong>4 Hari (Ruang)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: 1px dashed var(--accent-light); margin: 20px 0;">
+
+                <form action="transaksi.html" method="GET" class="product-order-form">
+                    <div class="form-group">
+                        <label class="form-label">Tambahan Topping:</label>
+                        <select class="form-control" name="topping" required>
+                            <option value="original" selected>Original (Tanpa Topping Tambahan)</option>
+                            <option value="keju">Parutan Keju (+ Rp 5.000)</option>
+                            <option value="almond">Kacang Almond (+ Rp 6.000)</option>
+                            <option value="chocochip">Cokelat (+ Rp 7.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Pesanan:</label>
+                        <input type="number" class="form-control" name="qty" value="1" min="1" max="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Catatan (Opsional):</label>
+                        <textarea class="form-control" name="catatan" rows="2" placeholder="Contoh: Tolong tuliskan 'Selamat Ulang Tahun' di box..."></textarea>
+                    </div>
+
+                    <div class="detail-btn-group">
+                        <a href="index.html" class="btn-back" title="Kembali" aria-label="Kembali">⤶</a>
+                        <button type="submit" class="btn-checkout" style="width: 100%; border: none; cursor: pointer;">Lanjut ke Pembayaran ⤷</button>
+                    </div>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>BROWNIES AMANDA</h2>
+                <p>Kehangatan cokelat asli yang selalu menemani momen manis Anda.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Katalog</a></li>
+                    <li><a href="transaksi.html">Transaksi</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                    <li><a href="kontak.html">Kontak Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak & Bantuan</h4>
+                <ul>
+                    <li><a href="#">WhatsApp: +62 812-3456-7890</a></li>
+                    <li><a href="#">Instagram: @browniesamanda</a></li>
+                    <li><a href="#">Email: info@browniesamanda.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">Brownies Amanda. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
